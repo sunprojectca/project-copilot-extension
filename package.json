@@ -1,0 +1,267 @@
+{
+    "name": "project-copilot",
+    "displayName": "Project Copilot",
+    "description": "Project-aware productivity extension that observes development workflow, stores activity history, and provides AI-powered recommendations for faster workflow and automation ideas.",
+    "version": "0.1.0",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/example/project-copilot.git"
+    },
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished",
+        "onCommand:projectCopilot.startCapture",
+        "onCommand:projectCopilot.stopCapture",
+        "onCommand:projectCopilot.analyzeNow",
+        "onCommand:projectCopilot.pauseAIUpload",
+        "onCommand:projectCopilot.openLogs",
+        "onCommand:projectCopilot.openSettings",
+        "onCommand:projectCopilot.startServer",
+        "onCommand:projectCopilot.stopServer",
+        "onCommand:projectCopilot.restartServer",
+        "onCommand:projectCopilot.checkHealth",
+        "onCommand:projectCopilot.tailLogs",
+        "onCommand:projectCopilot.exportHistory",
+        "onCommand:projectCopilot.clearHistory",
+        "onView:projectCopilotSidebar"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "projectCopilot.startCapture",
+                "title": "Start Capture",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.stopCapture",
+                "title": "Stop Capture",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.analyzeNow",
+                "title": "Analyze Now",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.pauseAIUpload",
+                "title": "Pause AI Upload",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.openLogs",
+                "title": "Open Logs",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.openSettings",
+                "title": "Open Settings",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.startServer",
+                "title": "Start Server",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.stopServer",
+                "title": "Stop Server",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.restartServer",
+                "title": "Restart Server",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.checkHealth",
+                "title": "Check Health",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.tailLogs",
+                "title": "Tail Logs",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.exportHistory",
+                "title": "Export History",
+                "category": "Project Copilot"
+            },
+            {
+                "command": "projectCopilot.clearHistory",
+                "title": "Clear History",
+                "category": "Project Copilot"
+            }
+        ],
+        "views": {
+            "explorer": [
+                {
+                    "id": "projectCopilotSidebar",
+                    "name": "Project Copilot",
+                    "icon": "$(robot)",
+                    "contextualTitle": "Project Copilot"
+                }
+            ]
+        },
+        "menus": {
+            "view/title": [
+                {
+                    "command": "projectCopilot.startCapture",
+                    "when": "view == projectCopilotSidebar",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "projectCopilot.stopCapture",
+                    "when": "view == projectCopilotSidebar",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "projectCopilot.analyzeNow",
+                    "when": "view == projectCopilotSidebar",
+                    "group": "navigation@3"
+                },
+                {
+                    "command": "projectCopilot.pauseAIUpload",
+                    "when": "view == projectCopilotSidebar",
+                    "group": "navigation@4"
+                },
+                {
+                    "command": "projectCopilot.openLogs",
+                    "when": "view == projectCopilotSidebar",
+                    "group": "navigation@5"
+                },
+                {
+                    "command": "projectCopilot.openSettings",
+                    "when": "view == projectCopilotSidebar",
+                    "group": "navigation@6"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "Project Copilot",
+            "properties": {
+                "projectCopilot.ai.endpointUrl": {
+                    "type": "string",
+                    "default": "",
+                    "description": "AI endpoint URL for recommendations"
+                },
+                "projectCopilot.ai.modelName": {
+                    "type": "string",
+                    "default": "gpt-4",
+                    "description": "AI model name"
+                },
+                "projectCopilot.ai.apiKey": {
+                    "type": "string",
+                    "default": "",
+                    "description": "AI API key (stored securely)"
+                },
+                "projectCopilot.capture.enabled": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enable activity capture"
+                },
+                "projectCopilot.capture.uploadIntervalMinutes": {
+                    "type": "number",
+                    "default": 60,
+                    "minimum": 15,
+                    "description": "Interval for AI analysis in minutes"
+                },
+                "projectCopilot.capture.maxEventsPerBatch": {
+                    "type": "number",
+                    "default": 1000,
+                    "minimum": 100,
+                    "description": "Maximum events per analysis batch"
+                },
+                "projectCopilot.privacy.allowCodeSnippets": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Allow sharing code snippets with AI"
+                },
+                "projectCopilot.privacy.allowFileNames": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Allow sharing file names"
+                },
+                "projectCopilot.privacy.allowTerminalCommands": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Allow sharing terminal commands"
+                },
+                "projectCopilot.privacy.allowAIUpload": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Allow uploading data to AI"
+                },
+                "projectCopilot.privacy.localOnlyMode": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Local-only mode (no AI upload)"
+                },
+                "projectCopilot.privacy.includeDiagnostics": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Include workspace diagnostics"
+                },
+                "projectCopilot.privacy.includeTerminalMetadata": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Include terminal command metadata"
+                },
+                "projectCopilot.storage.retentionDays": {
+                    "type": "number",
+                    "default": 30,
+                    "minimum": 1,
+                    "description": "Days to retain activity logs"
+                },
+                "projectCopilot.workspace.whitelist": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Workspace whitelist (empty allows all)"
+                },
+                "projectCopilot.manifest.path": {
+                    "type": "string",
+                    "default": ".project-copilot.json",
+                    "description": "Path to project manifest file"
+                }
+            }
+        },
+        "statusBarItems": [
+            {
+                "id": "projectCopilotStatus",
+                "text": "$(robot) Idle",
+                "tooltip": "Project Copilot Status",
+                "command": "projectCopilot.openLogs",
+                "alignment": "right",
+                "priority": 100
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js"
+    },
+    "dependencies": {
+        "axios": "^1.6.0"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.74.0",
+        "@types/node": "18.x",
+        "eslint": "^8.47.0",
+        "@typescript-eslint/eslint-plugin": "^6.4.1",
+        "@typescript-eslint/parser": "^6.4.1",
+        "typescript": "^5.1.6"
+    }
+}
