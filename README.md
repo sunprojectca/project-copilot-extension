@@ -1,103 +1,33 @@
-# Project Copilot
+# Project Copilot Extension
 
-A VS Code extension that observes your development workflow, captures activity patterns, and provides AI-powered recommendations to improve productivity and reduce friction.
+This VS Code extension observes your development workflow, captures activity patterns, and provides AI-powered recommendations to improve productivity and reduce friction.
 
-## Features
+## What It Does
 
-- **Project-Aware Analysis**: Automatically detects your project's technology stack and tools
-- **Privacy-First Logging**: Captures workflow events with configurable privacy controls
-- **AI Recommendations**: Periodic analysis using configurable AI providers for workflow improvements
-- **Visual Dashboard**: Sidebar view showing current status, activity summary, and recommendations
-- **Server Management**: Built-in support for project server controls (start/stop/restart/health checks)
-- **Export & History**: Export activity logs and manage retention
+- **Workflow Observation**: Monitors your coding activities, file edits, and terminal commands to understand your development patterns.
+- **Activity Capture**: Logs events with privacy controls, allowing you to opt-in to data collection.
+- **AI-Powered Analysis**: Uses configurable AI providers (like OpenAI) to analyze your workflow and suggest improvements.
+- **Productivity Recommendations**: Provides periodic insights on how to optimize your coding process, reduce repetitive tasks, and improve efficiency.
+- **Visual Dashboard**: Offers a sidebar view in VS Code showing current status, activity summaries, and actionable recommendations.
+- **Server Management**: Includes built-in controls for starting, stopping, and monitoring project servers.
+- **Export & History**: Allows exporting activity logs and managing data retention.
 
-## Installation
+## Key Features
 
-### From Source
-
-1. Clone this repository
-2. Run `npm install`
-3. Press `F5` to launch Extension Development Host
-4. The extension will be loaded in the new window
-
-### Packaging
-
-1. Run `npm run compile`
-2. Run `npx vsce package` to create a `.vsix` file
-3. Install the `.vsix` file in VS Code
-
-## Configuration
-
-### AI Provider Setup
-
-Configure your AI provider in VS Code settings:
-
-```json
-{
-  "projectCopilot.ai.endpointUrl": "https://api.openai.com/v1/chat/completions",
-  "projectCopilot.ai.modelName": "gpt-4",
-  "projectCopilot.ai.apiKey": "your-api-key-here"
-}
-```
-
-### Privacy Settings
-
-Control what data is captured and shared:
-
-```json
-{
-  "projectCopilot.privacy.allowCodeSnippets": false,
-  "projectCopilot.privacy.allowFileNames": true,
-  "projectCopilot.privacy.allowTerminalCommands": false,
-  "projectCopilot.privacy.allowAIUpload": false,
-  "projectCopilot.privacy.localOnlyMode": true
-}
-```
-
-### Capture Settings
-
-```json
-{
-  "projectCopilot.capture.enabled": false,
-  "projectCopilot.capture.uploadIntervalMinutes": 60,
-  "projectCopilot.capture.maxEventsPerBatch": 1000
-}
-```
-
-## Usage
-
-1. **Enable Capture**: Use the "Start Capture" button in the sidebar or command palette
-2. **Monitor Activity**: View real-time status in the sidebar and status bar
-3. **Get Recommendations**: Click "Analyze Now" or wait for periodic analysis
-4. **Manage Server**: Use server control buttons (requires project manifest)
-
-## Project Manifest
-
-Create a `.project-copilot.json` file in your workspace root:
-
-```json
-{
-  "serverStartCommand": "npm run dev",
-  "serverStopCommand": "pkill -f 'npm run dev'",
-  "serverHealthUrl": "http://localhost:3000/health",
-  "taskAliases": {
-    "build": "npm run build",
-    "test": "npm test"
-  },
-  "ignoredFolders": ["node_modules", "dist"],
-  "preferredPrompts": ["Focus on performance optimizations"]
-}
-```
+- Project-aware analysis that detects your technology stack
+- Privacy-first approach with configurable data sharing
+- Local storage by default with optional AI integration
+- Support for multiple AI providers
+- Real-time status monitoring
 
 ## Privacy & Security
 
-- **Opt-in Only**: Activity capture is disabled by default
-- **Data Redaction**: Secrets, tokens, and sensitive data are automatically redacted
-- **Local Storage**: All data stored locally by default
-- **Configurable Sharing**: Control what data is sent to AI providers
-- **No External Tracking**: Extension only communicates with configured AI endpoints
+- Activity capture is disabled by default (opt-in only)
+- Automatic redaction of sensitive data like secrets and tokens
+- Configurable privacy settings to control what data is captured and shared
+- No external tracking; only communicates with configured AI endpoints
 
-## Architecture
+This extension helps developers identify bottlenecks in their workflow and receive personalized suggestions to enhance their productivity.
 
 ### Core Services
 
